@@ -9,7 +9,11 @@ export default function Segments() {
   }, []);
   return (
     <section className="sheet">
-      <h2>片段</h2>
+      <h2>片段册</h2>
+      <p className="hint">
+        每段都能读到<b>封口时间</b>——按「封口时间」挑最旧时只认这一列，不拿序号猜先后；
+        序号与封口先后可能拧着（序号大的封得更早）。被盖段保留为「已覆盖」、索引行「作废」，可与索引页对拍。
+      </p>
       {err && <p className="err">{err}</p>}
       <table>
         <thead>

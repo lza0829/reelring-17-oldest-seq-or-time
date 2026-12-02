@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# 本地/容器运行数据（docker compose 挂载 ./data）
+/data/
+*.db
+*.db-wal
+*.db-shm
+# Node / 前端构建
+node_modules/
+frontend/dist/
+# 临时现场
+/tmp/

@@ -8,9 +8,11 @@ import IndexLines from "./pages/IndexLines";
 import Power from "./pages/Power";
 import CardFace from "./pages/CardFace";
 import Rules from "./pages/Rules";
+import Fixture from "./pages/Fixture";
 
 const links = [
   ["/", "环面"],
+  ["/fixture", "摆夹具"],
   ["/cams", "机位"],
   ["/ingest", "采集"],
   ["/segments", "片段"],
@@ -33,6 +35,7 @@ export default function App() {
       <main className="stage">
         <Routes>
           <Route path="/" element={<RingFace />} />
+          <Route path="/fixture" element={<Fixture />} />
           <Route path="/cams" element={<Cameras />} />
           <Route path="/ingest" element={<Ingest />} />
           <Route path="/segments" element={<Segments />} />

@@ -68,7 +68,12 @@ def init_schema(conn: sqlite3.Connection) -> None:
         CREATE TABLE IF NOT EXISTS ring_rules (
           id INTEGER PRIMARY KEY,
           frames_per_seg INTEGER NOT NULL,
-          full_policy TEXT NOT NULL
+          full_policy TEXT NOT NULL,
+          oldest_by TEXT NOT NULL DEFAULT '序号'
         );
         """
     )
+    # 旧库升级：ring_rules 早期没有 oldest_by（最旧比较：序号 / 封口时间）。
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(ring_rules)").fetchall()}
+    if "oldest_by" not in cols:
+        conn.execute("ALTER TABLE ring_rules ADD COLUMN oldest_by TEXT NOT NULL DEFAULT '序号'")
